@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة تسجيل الخريجين (2022 - 2026) | النائب محمد كليب - حزب حماة الوطن</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .option-card input:checked + div {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      box-shadow: 0 0 0 1px #2563eb;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50 text-slate-800 antialiased">
+
+  <!-- Header Banner -->
+  <header class="bg-gradient-to-l from-blue-700 via-blue-800 to-indigo-900 text-white shadow-lg">
+    <div class="max-w-3xl mx-auto px-4 py-8 sm:py-10 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border border-white/20">
+        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+        <span>حزب حماة الوطن — مكتب النائب محمد كليب</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+        بوابة تسجيل الخريجين (2022 – 2026)
+      </h1>
+      <p class="text-blue-100 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        سجل بياناتك في أقل من دقيقة لتصلك أحدث فرص العمل، التدريبات المهنية، وملتقيات التوظيف الخاصة بدفعتك.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Form Container -->
+  <main class="max-w-3xl mx-auto px-4 py-8 -mt-4">
+    <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-100 overflow-hidden">
+
+      <!-- Progress / Info Bar -->
+      <div class="bg-slate-50 border-b border-slate-100 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+          <span>بياناتك محفوظة وتُستخدم لأغراض التواصل المهني فقط</span>
+        </div>
+        <span class="text-blue-700 font-semibold">الحقول بعلامة (*) مطلوبة</span>
+      </div>
+
+      <!-- Form -->
+      <form id="alumniForm" class="p-6 sm:p-8 space-y-6" novalidate>
+
+        <!-- Full Name -->
+        <div>
+          <label for="full_name" class="block text-sm font-bold text-slate-700 mb-1.5">
+            الاسم بالكامل <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="full_name"
+              name="full_name"
+              required
+              placeholder="مثال: أحمد محمد إبراهيم"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
+            />
+          </div>
+          <p id="err_full_name" class="hidden mt-1 text-xs text-rose-600 font-semibold">من فضلك اكتب اسمك بالكامل.</p>
+        </div>
+
+        <!-- Graduation Year (Quick Cards) -->
+        <div>
+          <span class="block text-sm font-bold text-slate-700 mb-2">
+            سنة التخرج <span class="text-rose-500">*</span>
+          </span>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="grad_year" value="2022" class="sr-only" required />
+              <div class="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-bold text-slate-700 hover:border-blue-300 transition">2022</div>
+            </label>
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="grad_year" value="2023" class="sr-only" />
+              <div class="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-bold text-slate-700 hover:border-blue-300 transition">2023</div>
+            </label>
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="grad_year" value="2024" class="sr-only" />
+              <div class="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-bold text-slate-700 hover:border-blue-300 transition">2024</div>
+            </label>
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="grad_year" value="2025" class="sr-only" />
+              <div class="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-bold text-slate-700 hover:border-blue-300 transition">2025</div>
+            </label>
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="grad_year" value="2026" class="sr-only" />
+              <div class="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-bold text-slate-700 hover:border-blue-300 transition">2026</div>
+            </label>
+          </div>
+          <p id="err_grad_year" class="hidden mt-1.5 text-xs text-rose-600 font-semibold">اختر سنة التخرج.</p>
+        </div>
+
+        <!-- Major -->
+        <div>
+          <label for="major" class="block text-sm font-bold text-slate-700 mb-1.5">
+            التخصص / الشعبة <span class="text-rose-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="major"
+            name="major"
+            required
+            placeholder="مثال: نظم معلومات الأعمال (BIS) / محاسبة / حاسبات"
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
+          />
+          <p id="err_major" class="hidden mt-1 text-xs text-rose-600 font-semibold">من فضلك اكتب التخصص أو الشعبة.</p>
+        </div>
+
+        <!-- Phone & Email Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="phone" class="block text-sm font-bold text-slate-700 mb-1.5">
+              رقم الموبايل (واتساب) <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              required
+              dir="ltr"
+              placeholder="01012345678"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-left text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
+            />
+            <p id="err_phone" class="hidden mt-1 text-xs text-rose-600 font-semibold">اكتب رقم موبايل صحيح (11 رقم أو بالصيغة الدولية).</p>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-bold text-slate-700 mb-1.5">
+              البريد الإلكتروني
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              dir="ltr"
+              placeholder="name@example.com"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-left text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
+            />
+            <p id="err_email" class="hidden mt-1 text-xs text-rose-600 font-semibold">تأكد من كتابة البريد الإلكتروني بشكل صحيح.</p>
+          </div>
+        </div>
+
+        <!-- Employment Status -->
+        <div>
+          <span class="block text-sm font-bold text-slate-700 mb-2">
+            الحالة الوظيفية الحالية <span class="text-rose-500">*</span>
+          </span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="employment_status" value="يعمل" class="sr-only" required />
+              <div class="rounded-xl border border-slate-200 px-3 py-2.5 text-center text-sm font-bold text-slate-700 hover:border-blue-300 transition">يعمل</div>
+            </label>
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="employment_status" value="باحث عن عمل" class="sr-only" />
+              <div class="rounded-xl border border-slate-200 px-3 py-2.5 text-center text-sm font-bold text-slate-700 hover:border-blue-300 transition">باحث عن عمل</div>
+            </label>
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="employment_status" value="دراسات عليا" class="sr-only" />
+              <div class="rounded-xl border border-slate-200 px-3 py-2.5 text-center text-sm font-bold text-slate-700 hover:border-blue-300 transition">دراسات عليا</div>
+            </label>
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="employment_status" value="عمل حر" class="sr-only" />
+              <div class="rounded-xl border border-slate-200 px-3 py-2.5 text-center text-sm font-bold text-slate-700 hover:border-blue-300 transition">عمل حر</div>
+            </label>
+          </div>
+          <p id="err_employment_status" class="hidden mt-1.5 text-xs text-rose-600 font-semibold">اختر الحالة الوظيفية الحالية.</p>
+        </div>
+
+        <!-- Job Title & LinkedIn -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="job_title" class="block text-sm font-bold text-slate-700 mb-1.5">
+              الوظيفة الحالية / جهة العمل
+            </label>
+            <input
+              type="text"
+              id="job_title"
+              name="job_title"
+              placeholder="مثال: محلل بيانات - شركة ..."
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
+            />
+          </div>
+
+          <div>
+            <label for="linkedin_url" class="block text-sm font-bold text-slate-700 mb-1.5">
+              رابط حساب LinkedIn
+            </label>
+            <input
+              type="url"
+              id="linkedin_url"
+              name="linkedin_url"
+              dir="ltr"
+              placeholder="https://www.linkedin.com/in/..."
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-left text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Error Banner -->
+        <div id="formErrorBanner" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-700 flex items-center gap-2.5">
+          <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
+          <span id="formErrorText">حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.</span>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          id="submitBtn"
+          class="w-full flex items-center justify-center gap-2 rounded-xl bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold py-3.5 px-6 text-base shadow-md shadow-blue-700/20 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          <span id="submitBtnText">تسجيل البيانات</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <!-- Success State (Hidden initially) -->
+      <div id="successView" class="hidden p-8 sm:p-12 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">تم تسجيل بياناتك بنجاح!</h2>
+        <p id="successSubtext" class="text-slate-600 text-sm sm:text-base max-w-md mx-auto">
+          شكراً لمشاركتك. تم حفظ بياناتك في قاعدة بيانات الخريجين وسنتواصل معك فور توفر فرص مناسبة لتخصصك.
+        </p>
+        <div class="pt-3">
+          <button
+            type="button"
+            id="resetBtn"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-700 transition cursor-pointer"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>تسجيل خريج آخر</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="text-center text-xs text-slate-500 mt-6">
+      حزب حماة الوطن — مكتب النائب محمد كليب (2022 – 2026)
+    </footer>
+  </main>
+
+  <script>
+    // ضع هنا رابط Web App الناتج عن نشر كود Google Apps Script
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby7OHu6_ots_5D8Fu83f13RW2MFUhTp2X3Xrt96x_t6kABT11wPIj1whDmmyAUZIRRO/exec";
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    const form = document.getElementById("alumniForm");
+    const successView = document.getElementById("successView");
+    const successSubtext = document.getElementById("successSubtext");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitBtnText = document.getElementById("submitBtnText");
+    const resetBtn = document.getElementById("resetBtn");
+    const formErrorBanner = document.getElementById("formErrorBanner");
+    const formErrorText = document.getElementById("formErrorText");
+
+    function toggleError(id, show) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("hidden", !show);
+    }
+
+    function normalizePhone(raw) {
+      const cleaned = raw.replace(/[\s\-()]/g, "");
+      if (/^01[0125][0-9]{8}$/.test(cleaned)) {
+        return "+2" + cleaned;
+      }
+      return cleaned;
+    }
+
+    function validateForm() {
+      let valid = true;
+
+      const fullName = document.getElementById("full_name").value.trim();
+      const gradYear = form.querySelector('input[name="grad_year"]:checked');
+      const major = document.getElementById("major").value.trim();
+      const phoneRaw = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const empStatus = form.querySelector('input[name="employment_status"]:checked');
+
+      toggleError("err_full_name", !fullName);
+      if (!fullName) valid = false;
+
+      toggleError("err_grad_year", !gradYear);
+      if (!gradYear) valid = false;
+
+      toggleError("err_major", !major);
+      if (!major) valid = false;
+
+      const phoneCleaned = phoneRaw.replace(/[\s\-()]/g, "");
+      const phoneOk = /^(01[0125][0-9]{8}|\+?[0-9]{10,15})$/.test(phoneCleaned);
+      toggleError("err_phone", !phoneOk);
+      if (!phoneOk) valid = false;
+
+      const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      toggleError("err_email", !emailOk);
+      if (!emailOk) valid = false;
+
+      toggleError("err_employment_status", !empStatus);
+      if (!empStatus) valid = false;
+
+      return valid;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formErrorBanner.classList.add("hidden");
+
+      if (!validateForm()) {
+        return;
+      }
+
+      const payload = {
+        full_name: document.getElementById("full_name").value.trim(),
+        grad_year: form.querySelector('input[name="grad_year"]:checked').value,
+        major: document.getElementById("major").value.trim(),
+        phone: normalizePhone(document.getElementById("phone").value.trim()),
+        email: document.getElementById("email").value.trim(),
+        employment_status: form.querySelector('input[name="employment_status"]:checked').value,
+        job_title: document.getElementById("job_title").value.trim(),
+        linkedin_url: document.getElementById("linkedin_url").value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtnText.textContent = "جاري الحفظ...";
+
+      // وضع المعاينة إذا لم يتم وضع رابط Apps Script بعد
+      if (SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        setTimeout(() => {
+          form.classList.add("hidden");
+          successSubtext.textContent = "تمت تجربة النموذج بنجاح (وضع المعاينة). لإرسال البيانات فعلياً إلى Google Sheets، استبدل SCRIPT_URL برابط Google Apps Script بعد نشره.";
+          successView.classList.remove("hidden");
+          submitBtn.disabled = false;
+          submitBtnText.textContent = "تسجيل البيانات";
+        }, 400);
+        return;
+      }
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        form.classList.add("hidden");
+        successSubtext.textContent = "شكراً لمشاركتك. تم حفظ بياناتك في قاعدة بيانات الخريجين وسنتواصل معك فور توفر فرص مناسبة لتخصصك.";
+        successView.classList.remove("hidden");
+      } catch (err) {
+        formErrorText.textContent = "تعذر الاتصال بالخادم، تأكد من اتصالك بالإنترنت وحاول مرة أخرى.";
+        formErrorBanner.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = "تسجيل البيانات";
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      ["err_full_name", "err_grad_year", "err_major", "err_phone", "err_email", "err_employment_status"].forEach((id) => toggleError(id, false));
+      formErrorBanner.classList.add("hidden");
+      successView.classList.add("hidden");
+      form.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
