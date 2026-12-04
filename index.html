@@ -62,20 +62,40 @@
             <h2 class="text-base font-extrabold text-slate-800">1. البيانات الشخصية والأكاديمية</h2>
           </div>
 
-          <!-- Full Name -->
-          <div>
-            <label for="full_name" class="block text-sm font-bold text-slate-700 mb-1.5">
-              الاسم بالكامل <span class="text-rose-500">*</span>
-            </label>
-            <input
-              type="text"
-              id="full_name"
-              name="full_name"
-              required
-              placeholder="مثال: أحمد محمد إبراهيم"
-              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
-            />
-            <p id="err_full_name" class="hidden mt-1 text-xs text-rose-600 font-semibold">من فضلك اكتب اسمك بالكامل.</p>
+          <!-- Full Name & National ID -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="full_name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                الاسم بالكامل <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                required
+                placeholder="مثال: أحمد محمد إبراهيم"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
+              />
+              <p id="err_full_name" class="hidden mt-1 text-xs text-rose-600 font-semibold">من فضلك اكتب اسمك بالكامل.</p>
+            </div>
+
+            <div>
+              <label for="national_id" class="block text-sm font-bold text-slate-700 mb-1.5">
+                الرقم القومي (14 رقم) <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="national_id"
+                name="national_id"
+                required
+                inputmode="numeric"
+                maxlength="14"
+                dir="ltr"
+                placeholder="29901012100000"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-left text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
+              />
+              <p id="err_national_id" class="hidden mt-1 text-xs text-rose-600 font-semibold">اكتب الرقم القومي المكون من 14 رقم بشكل صحيح.</p>
+            </div>
           </div>
 
           <!-- Graduation Year (Quick Cards) -->
@@ -218,9 +238,28 @@
                 id="address"
                 name="address"
                 required
-                placeholder="مثال: الحوامدية - الجيزة"
+                list="addressSuggestions"
+                placeholder="مثال: الحوامدية / أم خنان / شبرامنت..."
                 class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
               />
+              <datalist id="addressSuggestions">
+                <option value="مدينة الحوامدية"></option>
+                <option value="أم خنان - الحوامدية"></option>
+                <option value="الشيخ عتمان - الحوامدية"></option>
+                <option value="منى الأمير - الحوامدية"></option>
+                <option value="مدينة أبو النمرس"></option>
+                <option value="شبرامنت - أبو النمرس"></option>
+                <option value="ترسا - أبو النمرس"></option>
+                <option value="منيل شيحة - أبو النمرس"></option>
+                <option value="المنوات - أبو النمرس"></option>
+                <option value="طموه - أبو النمرس"></option>
+                <option value="نزلة الأشطر - أبو النمرس"></option>
+                <option value="زاوية أبو مسلم - أبو النمرس"></option>
+                <option value="الحرانية - أبو النمرس"></option>
+                <option value="ميت شماس - أبو النمرس"></option>
+                <option value="ميت قادوس - أبو النمرس"></option>
+                <option value="بني يوسف - أبو النمرس"></option>
+              </datalist>
               <p id="err_address" class="hidden mt-1 text-xs text-rose-600 font-semibold">من فضلك اكتب المركز أو القرية أو العنوان.</p>
             </div>
 
@@ -383,6 +422,47 @@
           </div>
         </section>
 
+        <!-- Section 4: رفع المستندات -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="upload-cloud" class="w-5 h-5 text-blue-700"></i>
+              <h2 class="text-base font-extrabold text-slate-800">4. رفع المستندات (شهادة التخرج والخبرة)</h2>
+            </div>
+            <span class="text-xs text-slate-500">PDF أو صورة (حد أقصى 5 ميجا للملف)</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-4 hover:border-blue-400 transition">
+              <label for="grad_cert_file" class="block text-sm font-bold text-slate-700 mb-2">
+                صورة أو ملف شهادة التخرج (إن وجد)
+              </label>
+              <input
+                type="file"
+                id="grad_cert_file"
+                name="grad_cert_file"
+                accept=".pdf,image/*"
+                class="block w-full text-xs text-slate-600 file:ml-3 file:rounded-lg file:border-0 file:bg-blue-700 file:px-3 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-blue-800 cursor-pointer"
+              />
+              <p id="err_grad_cert_file" class="hidden mt-1.5 text-xs text-rose-600 font-semibold">حجم الملف يجب ألا يتجاوز 5 ميجابايت.</p>
+            </div>
+
+            <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-4 hover:border-blue-400 transition">
+              <label for="exp_cert_file" class="block text-sm font-bold text-slate-700 mb-2">
+                شهادات الخبرة أو الدورات (إن وجدت)
+              </label>
+              <input
+                type="file"
+                id="exp_cert_file"
+                name="exp_cert_file"
+                accept=".pdf,image/*"
+                class="block w-full text-xs text-slate-600 file:ml-3 file:rounded-lg file:border-0 file:bg-blue-700 file:px-3 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-blue-800 cursor-pointer"
+              />
+              <p id="err_exp_cert_file" class="hidden mt-1.5 text-xs text-rose-600 font-semibold">حجم الملف يجب ألا يتجاوز 5 ميجابايت.</p>
+            </div>
+          </div>
+        </section>
+
         <!-- Error Banner -->
         <div id="formErrorBanner" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-700 flex items-center gap-2.5">
           <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
@@ -407,7 +487,7 @@
         </div>
         <h2 class="text-2xl font-extrabold text-slate-900">تم تسجيل بياناتك بنجاح!</h2>
         <p id="successSubtext" class="text-slate-600 text-sm sm:text-base max-w-md mx-auto">
-          شكراً لمشاركتك. تم حفظ بياناتك في قاعدة بيانات الخريجين وسنتواصل معك فور توفر فرص مناسبة لتخصصك.
+          شكراً لمشاركتك. تم حفظ بياناتك ومستنداتك في قاعدة بيانات الخريجين وسنتواصل معك فور توفر فرص مناسبة لتخصصك.
         </p>
         <div class="pt-3">
           <button
@@ -430,6 +510,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby7OHu6_ots_5D8Fu83f13RW2MFUhTp2X3Xrt96x_t6kABT11wPIj1whDmmyAUZIRRO/exec";
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
     if (window.lucide) {
       lucide.createIcons();
@@ -457,10 +538,28 @@
       return cleaned;
     }
 
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const base64 = result.includes(",") ? result.split(",")[1] : result;
+          resolve({
+            name: file.name,
+            mimeType: file.type || "application/octet-stream",
+            data: base64
+          });
+        };
+        reader.onerror = () => reject(new Error("تعذر قراءة الملف"));
+        reader.readAsDataURL(file);
+      });
+    }
+
     function validateForm() {
       let valid = true;
 
       const fullName = document.getElementById("full_name").value.trim();
+      const nationalId = document.getElementById("national_id").value.trim();
       const gradYear = form.querySelector('input[name="grad_year"]:checked');
       const univ = document.getElementById("university_faculty").value.trim();
       const major = document.getElementById("major").value.trim();
@@ -473,9 +572,15 @@
       const expYears = document.getElementById("experience_years").value;
       const engLevel = document.getElementById("english_level").value;
       const oppType = document.getElementById("opportunity_type").value;
+      const gradCert = document.getElementById("grad_cert_file").files[0];
+      const expCert = document.getElementById("exp_cert_file").files[0];
 
       toggleError("err_full_name", !fullName);
       if (!fullName) valid = false;
+
+      const nidOk = /^[23][0-9]{13}$/.test(nationalId);
+      toggleError("err_national_id", !nidOk);
+      if (!nidOk) valid = false;
 
       toggleError("err_grad_year", !gradYear);
       if (!gradYear) valid = false;
@@ -516,8 +621,16 @@
       toggleError("err_opportunity_type", !oppType);
       if (!oppType) valid = false;
 
+      const gradCertOk = !gradCert || gradCert.size <= MAX_FILE_BYTES;
+      toggleError("err_grad_cert_file", !gradCertOk);
+      if (!gradCertOk) valid = false;
+
+      const expCertOk = !expCert || expCert.size <= MAX_FILE_BYTES;
+      toggleError("err_exp_cert_file", !expCertOk);
+      if (!expCertOk) valid = false;
+
       if (!valid) {
-        formErrorText.textContent = "يرجى استكمال الحقول المطلوبة المحددة باللون الأحمر.";
+        formErrorText.textContent = "يرجى استكمال الحقول المطلوبة والتأكد من صحة البيانات والمرفقات.";
         formErrorBanner.classList.remove("hidden");
       }
 
@@ -532,43 +645,56 @@
         return;
       }
 
-      const payload = {
-        full_name: document.getElementById("full_name").value.trim(),
-        grad_year: form.querySelector('input[name="grad_year"]:checked').value,
-        university_faculty: document.getElementById("university_faculty").value.trim(),
-        major: document.getElementById("major").value.trim(),
-        grade: form.querySelector('input[name="grade"]:checked').value,
-        phone: normalizePhone(document.getElementById("phone").value.trim()),
-        email: document.getElementById("email").value.trim(),
-        address: document.getElementById("address").value.trim(),
-        military_status: document.getElementById("military_status").value,
-        employment_status: form.querySelector('input[name="employment_status"]:checked').value,
-        job_title: document.getElementById("job_title").value.trim(),
-        experience_years: document.getElementById("experience_years").value,
-        english_level: document.getElementById("english_level").value,
-        skills: document.getElementById("skills").value.trim(),
-        opportunity_type: document.getElementById("opportunity_type").value,
-        linkedin_url: document.getElementById("linkedin_url").value.trim()
-      };
-
       submitBtn.disabled = true;
-      submitBtnText.textContent = "جاري الحفظ...";
+      submitBtnText.textContent = "جاري حفظ البيانات والمستندات...";
 
       try {
+        const gradCertFile = document.getElementById("grad_cert_file").files[0];
+        const expCertFile = document.getElementById("exp_cert_file").files[0];
+
+        const payload = {
+          full_name: document.getElementById("full_name").value.trim(),
+          national_id: document.getElementById("national_id").value.trim(),
+          grad_year: form.querySelector('input[name="grad_year"]:checked').value,
+          university_faculty: document.getElementById("university_faculty").value.trim(),
+          major: document.getElementById("major").value.trim(),
+          grade: form.querySelector('input[name="grade"]:checked').value,
+          phone: normalizePhone(document.getElementById("phone").value.trim()),
+          email: document.getElementById("email").value.trim(),
+          address: document.getElementById("address").value.trim(),
+          military_status: document.getElementById("military_status").value,
+          employment_status: form.querySelector('input[name="employment_status"]:checked').value,
+          job_title: document.getElementById("job_title").value.trim(),
+          experience_years: document.getElementById("experience_years").value,
+          english_level: document.getElementById("english_level").value,
+          skills: document.getElementById("skills").value.trim(),
+          opportunity_type: document.getElementById("opportunity_type").value,
+          linkedin_url: document.getElementById("linkedin_url").value.trim(),
+          grad_cert_file: gradCertFile ? await readFileAsBase64(gradCertFile) : null,
+          exp_cert_file: expCertFile ? await readFileAsBase64(expCertFile) : null
+        };
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
+
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: {
             "Content-Type": "text/plain;charset=utf-8"
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
 
+        clearTimeout(timeoutId);
         form.classList.add("hidden");
-        successSubtext.textContent = "شكراً لمشاركتك. تم حفظ بياناتك في قاعدة بيانات الخريجين وسنتواصل معك فور توفر فرص مناسبة لتخصصك.";
+        successSubtext.textContent = "شكراً لمشاركتك. تم حفظ بياناتك ومستنداتك في قاعدة بيانات الخريجين وسنتواصل معك فور توفر فرص مناسبة لتخصصك.";
         successView.classList.remove("hidden");
       } catch (err) {
-        formErrorText.textContent = "تعذر الاتصال بالخادم، تأكد من اتصالك بالإنترنت وحاول مرة أخرى.";
+        formErrorText.textContent = err.name === "AbortError"
+          ? "انتهت مهلة الرفع. جرب تقليل حجم المرفقات أو افتح الصفحة من رابط GitHub المباشر."
+          : "تعذر الاتصال بالخادم، تأكد من اتصالك بالإنترنت وصلاحيات النشر في Apps Script.";
         formErrorBanner.classList.remove("hidden");
       } finally {
         submitBtn.disabled = false;
@@ -579,9 +705,10 @@
     resetBtn.addEventListener("click", () => {
       form.reset();
       [
-        "err_full_name", "err_grad_year", "err_university_faculty", "err_major",
+        "err_full_name", "err_national_id", "err_grad_year", "err_university_faculty", "err_major",
         "err_grade", "err_phone", "err_email", "err_address", "err_military_status",
-        "err_employment_status", "err_experience_years", "err_english_level", "err_opportunity_type"
+        "err_employment_status", "err_experience_years", "err_english_level", "err_opportunity_type",
+        "err_grad_cert_file", "err_exp_cert_file"
       ].forEach((id) => toggleError(id, false));
       formErrorBanner.classList.add("hidden");
       successView.classList.add("hidden");
