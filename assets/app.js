@@ -87,7 +87,7 @@ form.addEventListener('submit', async (e) => {
   let reply = null;
   try {
     const res = await fetch(SCRIPT_URL, {
-      method: 'POST',
+      method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ ...data, client_id: attempt.id }),
       signal: AbortSignal.timeout(30000),
