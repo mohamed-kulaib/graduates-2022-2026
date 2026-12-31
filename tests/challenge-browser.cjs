@@ -4,7 +4,7 @@ const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+new UR
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;let browser;try{
  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const context=await browser.newContext();let submissions=0,visits=0,errors=[];
- await context.route('**/*',async route=>{const req=route.request();const url=new URL(req.url());if(url.origin===origin)return route.continue();
+ await context.route('**/*',async route=>{const req=route.request();const url=new URL(req.url());if(url.origin===origin&&url.pathname==='/complaints/assets/visit.js')return route.fulfill({status:200,contentType:'application/javascript',body:'// Mock shared visitor counter; no production requests'});if(url.origin===origin)return route.continue();
  if(url.hostname==='challenges.cloudflare.com')return route.fulfill({status:200,contentType:'application/javascript',body:"window.turnstile={getResponse:()=>window.__testChallenge||'',reset:()=>{window.__testChallenge=''}};"});
  if(url.hostname==='script.google.com'||url.hostname==='script.googleusercontent.com'){const data=req.postDataJSON(); if(data.action==='visit')visits++; else {assert.equal(data.turnstile_token,'TEST_MOCK_TOKEN');submissions++;}
  const reply=data.action==='visit'?{ok:true}:data.action==='track'?{ok:true,status:'قيد المتابعة',ref:'2026-0000'}:{ok:true,ref:'2026-0000'};
