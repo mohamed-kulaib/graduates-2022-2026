@@ -78,6 +78,13 @@ form.addEventListener('submit', async (e) => {
     ($(bad[0]) ?? form.querySelector(`input[name="${bad[0]}"]`)).focus();
     return;
   }
+  // Never transmit citizen data unless a challenge token is present.
+  let challenge = '';
+  try { challenge = window.turnstile?.getResponse() ?? ''; } catch {}
+  if (!challenge || typeof challenge !== 'string' || challenge.length > 2048) {
+    notice('أكمل التحقق الأمني أولًا. بياناتك ما زالت موجودة في الصفحة.');
+    return;
+  }
   const data = payload();
   const body = JSON.stringify(data);
   if (attempt.body !== body) attempt = { body, id: crypto.randomUUID() };
@@ -87,13 +94,14 @@ form.addEventListener('submit', async (e) => {
   let reply = null;
   try {
     const res = await fetch(SCRIPT_URL, {
-      method: 'POST',
+      method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ ...data, client_id: attempt.id }),
+      body: JSON.stringify({ ...data, client_id: attempt.id, turnstile_token: challenge }),
       signal: AbortSignal.timeout(30000),
     });
     reply = await res.json();
   } catch { /* no readable reply: never reported as success */ }
+  try { window.turnstile?.reset(); } catch {}
   button.disabled = false;
   $('submitBtnText').textContent = 'تسجيل البيانات';
   if (reply?.ok === true && reply.ref) {
@@ -103,6 +111,7 @@ form.addEventListener('submit', async (e) => {
     $('successView').focus();
     return;
   }
+  if (reply?.error === 'challenge') { notice('لم ينجح التحقق الأمني. أعد التحقق وحاول مرة أخرى.'); return; }
   if (reply?.ok === false) notice(REASONS[reply.error] ?? 'لم تُسجَّل بياناتك بسبب عطل في النظام. ما كتبته ما زال موجودًا في الصفحة. حاول بعد قليل.');
   else notice('لم يصلنا تأكيد بالتسجيل. ما كتبته ما زال موجودًا في الصفحة. تأكد من الإنترنت ثم أعد الإرسال.');
 });
