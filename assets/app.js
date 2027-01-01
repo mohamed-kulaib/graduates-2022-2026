@@ -34,7 +34,7 @@ const RULES = {
   opportunity_type: () => !!val('opportunity_type'),
   experience_years: () => !!val('experience_years'),
   english_level: () => !!val('english_level'),
-  linkedin_url: () => !val('linkedin_url') || /^https?:\/\/\S+$/i.test(val('linkedin_url')),
+  linkedin_url: () => !val('linkedin_url') || /^https:\/\/\S+$/i.test(val('linkedin_url')),
   consent: () => $('consent').checked,
 };
 function mark(id) {
