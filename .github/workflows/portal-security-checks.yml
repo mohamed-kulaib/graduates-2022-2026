@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ['security/v2-staging-20261230']
+    branches: [main, 'security/**']
 permissions:
   contents: read
 jobs:
